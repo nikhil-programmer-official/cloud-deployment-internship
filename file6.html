@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doom Scanner</title>
+
+<style>
+body {
+    background: #050505;
+    color: #00ff66;
+    text-align: center;
+    font-family: Arial;
+    padding: 40px;
+}
+
+h1 {
+    color: silver;
+    text-shadow: 0 0 15px lime;
+}
+
+.mask {
+    width: 180px;
+    height: 220px;
+    background: linear-gradient(135deg, silver, #333);
+    border-radius: 45% 45% 40% 40%;
+    margin: 30px auto;
+    box-shadow: 0 0 30px lime;
+    position: relative;
+    overflow: hidden;
+}
+
+.eyes {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 75px;
+}
+
+.eye {
+    width: 35px;
+    height: 12px;
+    background: lime;
+    box-shadow: 0 0 15px lime;
+}
+
+.scan {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: lime;
+    animation: scanning 2s infinite;
+}
+
+@keyframes scanning {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+button {
+    padding: 12px 25px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+#result {
+    color: lime;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>DOCTOR DOOM</h1>
+<h2>MASK SCANNER SYSTEM</h2>
+
+<div class="mask">
+    <div class="scan"></div>
+    <div class="eyes">
+        <div class="eye"></div>
+        <div class="eye"></div>
+    </div>
+</div>
+
+<button onclick="scan()">START SCAN</button>
+
+<p id="result">SYSTEM READY...</p>
+
+<script>
+function scan() {
+    document.getElementById("result").innerHTML =
+    "IDENTITY VERIFIED: DOCTOR DOOM! 🦾";
+}
+</script>
+
+</body>
+</html>
